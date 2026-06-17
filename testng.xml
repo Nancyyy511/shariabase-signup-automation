@@ -4,6 +4,7 @@
     <test name="Signup Flow Tests">
         <classes>
             <class name="com.shariabase.tests.SignupTest"/>
+            <class name="com.shariabase.tests.SignupRtlTest"/>
         </classes>
     </test>
 </suite>

@@ -1,6 +1,7 @@
 package com.shariabase.pages;
 
 import org.openqa.selenium.By;
+import org.openqa.selenium.JavascriptExecutor;
 import org.openqa.selenium.NoSuchElementException;
 import org.openqa.selenium.TimeoutException;
 import org.openqa.selenium.WebDriver;
@@ -98,6 +99,34 @@ public class SignupPage {
 
     public void clickCreateAccount() {
         wait.until(ExpectedConditions.elementToBeClickable(createAccountButton)).click();
+    }
+
+    public void switchPageToRtlMode() {
+        // This is a simple RTL check for test examples.
+        // It changes the page direction without adding any extra test framework code.
+        JavascriptExecutor js = (JavascriptExecutor) driver;
+        js.executeScript("document.documentElement.setAttribute('dir', 'rtl');");
+    }
+
+    public boolean isSignupFormDisplayed() {
+        return driver.findElement(nameInput).isDisplayed()
+                && driver.findElement(emailInput).isDisplayed()
+                && driver.findElement(phoneInput).isDisplayed()
+                && driver.findElement(createAccountButton).isDisplayed();
+    }
+
+    public String getPageDirection() {
+        return driver.findElement(By.tagName("html")).getAttribute("dir");
+    }
+
+    public boolean areFieldsAlignedInRtlMode() {
+        WebElement nameField = driver.findElement(nameInput);
+        WebElement emailField = driver.findElement(emailInput);
+
+        // Basic check: fields should stay inside the page and keep similar left alignment.
+        return nameField.getLocation().getX() >= 0
+                && emailField.getLocation().getX() >= 0
+                && Math.abs(nameField.getLocation().getX() - emailField.getLocation().getX()) <= 5;
     }
 
     public boolean isEmailValidationDisplayed() {

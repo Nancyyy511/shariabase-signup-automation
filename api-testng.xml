@@ -4,6 +4,8 @@
     <test name="Signup API Tests">
         <classes>
             <class name="com.shariabase.api.SignupApiTest"/>
+            <class name="com.shariabase.api.SignupSecurityApiTest"/>
+            <class name="com.shariabase.api.SignupPerformanceApiTest"/>
         </classes>
     </test>
 </suite>

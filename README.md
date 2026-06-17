@@ -37,6 +37,9 @@ UI Automation:
 - Password Mismatch Validation
 - Empty Required Fields Validation
 - Phone Number Validation
+- RTL Page Elements Visibility
+- RTL Field Alignment
+- RTL Validation Messages
 
 API Automation:
 
@@ -47,6 +50,10 @@ API Automation:
 - Phone Encryption Validation
 - Phone Number Rejects Letters
 - Phone Number Rejects Special Characters
+- XSS Payload Validation
+- SQL Injection Payload Validation
+- Large Input Handling
+- Basic Signup API Response Time
 
 ## UI Automation Scope
 
